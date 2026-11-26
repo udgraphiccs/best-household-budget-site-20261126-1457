@@ -238,7 +238,7 @@
         '<div class="kv"><span>Target</span><strong>' + S.fmt(g.target) + '</strong></div>' +
         '<div class="kv"><span>Still to save</span><strong>' + S.fmt(left) + '</strong></div>' +
         '<form class="form-row goal-form" data-id="' + g.id + '" style="margin-top:0.6rem">' +
-        '<div class="field"><label>Add money (₦)</label><input type="number" name="add" min="1" step="1000" placeholder="20000" required></div>' +
+        '<div class="field"><label>Add money (₦)</label><input type="number" name="add" min="100" step="100" placeholder="20000" required></div>' +
         '<button class="btn small" type="submit">Add to goal</button></form></div>';
     }).join('');
 

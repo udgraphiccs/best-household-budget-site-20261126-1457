@@ -1,6 +1,6 @@
 // HomeLedger store: loads the seed data, keeps every change in localStorage,
 // and answers the questions every page asks (totals, per-category spend,
-// bills due, goal progress). No network, no cookies — just this file.
+// bills due, goal progress). Everything runs from local files only.
 
 (function () {
   var KEY = 'homeledger-v1';
@@ -116,7 +116,11 @@
     billPaid: billPaid,
     markBillPaid: markBillPaid,
     reset: function () {
-      state = clone(seed);
+      // Replace the contents in place: views read Store.state, so swapping
+      // the object itself would leave them looking at the old one.
+      var fresh = clone(seed);
+      Object.keys(state).forEach(function (k) { delete state[k]; });
+      Object.assign(state, fresh);
       save();
     },
   };

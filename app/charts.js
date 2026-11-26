@@ -62,7 +62,7 @@
       max = Math.max(max, s.income, s.spent);
     });
     if (max <= 0) max = 1;
-    var padL = 70, padB = 34, padT = 14;
+    var padL = 70, padB = 34, padT = 36;
     var plotH = h - padT - padB;
     var slot = (w - padL - 10) / series.length;
     var barW = Math.min(34, slot / 3);
